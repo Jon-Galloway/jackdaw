@@ -1,0 +1,279 @@
+@import './theme.css';
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+
+.app__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.app__header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.app__tagline {
+  color: var(--fg-muted);
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.app__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .app__layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.app__column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+}
+
+.panel__titlebar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.panel__rule {
+  color: var(--fg-muted);
+}
+
+.panel__rule--grow {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.panel__title {
+  font-size: 0.95rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.panel__body {
+  padding: 0.85rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  margin-bottom: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--bg-inset);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.5rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.workflow-editor__doc {
+  font-size: 0.85rem;
+  white-space: pre;
+}
+
+.workflow-editor__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.workflow-editor__field {
+  flex: 1 1 220px;
+}
+
+.workflow-editor__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.workflow-editor__validation p.ok {
+  color: var(--success);
+}
+
+.workflow-editor__validation p.error,
+p.error {
+  color: var(--danger);
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+.theme-toggle {
+  display: flex;
+  gap: 0.75rem;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.theme-toggle__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.theme-toggle__option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.theme-toggle__option:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tool-catalog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.run-console__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.status {
+  text-transform: uppercase;
+}
+
+.status--achieved {
+  color: var(--success);
+}
+
+.status--aborted,
+.status--error {
+  color: var(--danger);
+}
+
+.status--running,
+.status--suspended {
+  color: var(--accent);
+}
+
+.transcript {
+  margin: 0.75rem 0 0;
+  max-height: 420px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+.transcript__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.transcript__event {
+  display: grid;
+  grid-template-columns: 2.5rem 9rem 1fr;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.78rem;
+  align-items: baseline;
+}
+
+.transcript__seq {
+  color: var(--fg-muted);
+}
+
+.transcript__kind {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.transcript__payload {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.interact-prompt {
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--bg-inset);
+}
+
+.interact-prompt__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}

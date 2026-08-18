@@ -1,0 +1,118 @@
+/* Design tokens. Light palette lives on bare :root; dark overrides are
+   applied twice — once for the OS "system" preference, once for the
+   explicit [data-theme="dark"] toggle — so both paths win correctly
+   (Constitution Art. IX: contrast must hold in every theme, not just
+   the one a reviewer happens to preview). */
+
+:root {
+  --bg: #f2efe4;
+  --bg-panel: #ffffff;
+  --bg-inset: #e8e4d4;
+  --fg: #16180f;
+  --fg-muted: #4b4a3f;
+  --border: #16180f;
+  --accent: #00595c;
+  --accent-fg: #ffffff;
+  --link: #00477a;
+  --danger: #8a0f1a;
+  --success: #0b6b2d;
+  --focus-ring: #0044cc;
+  --scanline-opacity: 0;
+
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Consolas', 'Liberation Mono', Menlo, monospace;
+  --radius: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #060a06;
+    --bg-panel: #0b120b;
+    --bg-inset: #0f1a10;
+    --fg: #baffc9;
+    --fg-muted: #6fae7f;
+    --border: #2fbf5f;
+    --accent: #2fbf5f;
+    --accent-fg: #04140a;
+    --link: #7fd1ff;
+    --danger: #ff8a8a;
+    --success: #6cf29a;
+    --focus-ring: #ffe066;
+    --scanline-opacity: 0.05;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #060a06;
+  --bg-panel: #0b120b;
+  --bg-inset: #0f1a10;
+  --fg: #baffc9;
+  --fg-muted: #6fae7f;
+  --border: #2fbf5f;
+  --accent: #2fbf5f;
+  --accent-fg: #04140a;
+  --link: #7fd1ff;
+  --danger: #ff8a8a;
+  --success: #6cf29a;
+  --focus-ring: #ffe066;
+  --scanline-opacity: 0.05;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, var(--scanline-opacity)) 0px,
+    rgba(255, 255, 255, var(--scanline-opacity)) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+a {
+  color: var(--link);
+}
+
+/* A visible, high-contrast focus indicator on every focusable element,
+   not just the default (often near-invisible) UA outline. Never relies
+   on color alone: the offset ring changes the element's outline shape
+   too (FR-507). */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

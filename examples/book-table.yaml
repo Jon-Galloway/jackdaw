@@ -1,0 +1,32 @@
+workflow: book-table/v1
+goal:
+  description: "Book a table and confirm by SMS"
+  complete_when: { all_present: [booking_ref, sms_sid] }
+inputs: { restaurant_id: string }
+outputs: [booking_ref]
+steps:
+  - id: collect
+    kind: interact
+    channel: cli
+    fields:
+      - { name: date, type: date, prompt: "Which date?", confirm: true }
+      - { name: party_size, type: int, min: 1, max: 12, retries: 3,
+          prompt: "How many people?" }
+      - { name: phone, type: e164, sensitive: true, prompt: "Your number?" }
+    next: book
+  - id: book
+    kind: tool
+    tool: restaurant.book
+    args_from: [restaurant_id, date, party_size]
+    writes: [booking_ref]
+    on_error: { mode: retry, retry_count: 2, backoff: exponential }
+    next: notify
+  - id: notify
+    kind: tool
+    tool: sms.send
+    args_from: [phone, booking_ref]
+    writes: [sms_sid]
+    next: done
+  - id: done
+    kind: end
+    status: achieved

@@ -1,0 +1,18 @@
+workflow: hello/v1
+goal:
+  description: "Add two numbers"
+  complete_when: { all_present: [sum] }
+inputs:
+  a: number
+  b: number
+outputs: [sum]
+steps:
+  - id: add
+    kind: tool
+    tool: math.add
+    args_from: [a, b]
+    writes: [sum]
+    next: done
+  - id: done
+    kind: end
+    status: achieved

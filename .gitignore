@@ -1,0 +1,29 @@
+# jackdaw agent runtime data (event log, exchange state, encryption key)
+/.jackdaw/
+
+# jackdaw-nest (Vite/React) has its own .gitignore for node_modules/dist/
+# build cache; these two are kept here too as a backstop in case that file
+# is ever removed or a build is run from an unexpected directory.
+/jackdaw-nest/node_modules/
+/jackdaw-nest/dist/
+
+# compiled binaries someone might build at the repo root, e.g. `go build ./cmd/jackdaw`
+/jackdaw
+/seating
+*.test
+
+# go test coverage output
+*.out
+coverage.*
+
+# editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# local env/secrets, should one ever show up (e.g. a future IVR provider adapter)
+.env
+.env.local
